@@ -2,19 +2,23 @@
 //  FomonitorAppApp.swift
 //  FomonitorApp
 //
-//  Created by Ilia Rakin on 14.11.2025.
-//
 
 import SwiftUI
 import CoreData
+import UserNotifications
 
 @main
 struct FomonitorAppApp: App {
     let persistenceController = PersistenceController.shared
+    
+    init() {
+        // Set up notification delegate to handle foreground notifications
+        UNUserNotificationCenter.current().delegate = NotificationDelegate.shared
+    }
 
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            SplashScreenView()
                 .environment(\.managedObjectContext, persistenceController.container.viewContext)
         }
     }
