@@ -6,8 +6,19 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXContainerItemProxy section */
+		FA0000072F00000000000001 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = EDA9265E2EC6CCA2003C5FDF /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = EDA926652EC6CCA2003C5FDF;
+			remoteInfo = FomonitorApp;
+		};
+/* End PBXContainerItemProxy section */
+
 /* Begin PBXFileReference section */
 		EDA926662EC6CCA2003C5FDF /* FomonitorApp.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = FomonitorApp.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		FA0000012F00000000000001 /* FomonitorAppTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = FomonitorAppTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -16,10 +27,22 @@
 			path = FomonitorApp;
 			sourceTree = "<group>";
 		};
+		FA0000022F00000000000001 /* FomonitorAppTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = FomonitorAppTests;
+			sourceTree = "<group>";
+		};
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
 		EDA926632EC6CCA2003C5FDF /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		FA0000042F00000000000001 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -33,6 +56,7 @@
 			isa = PBXGroup;
 			children = (
 				EDA926682EC6CCA2003C5FDF /* FomonitorApp */,
+				FA0000022F00000000000001 /* FomonitorAppTests */,
 				EDA926672EC6CCA2003C5FDF /* Products */,
 			);
 			sourceTree = "<group>";
@@ -41,6 +65,7 @@
 			isa = PBXGroup;
 			children = (
 				EDA926662EC6CCA2003C5FDF /* FomonitorApp.app */,
+				FA0000012F00000000000001 /* FomonitorAppTests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -70,6 +95,27 @@
 			productReference = EDA926662EC6CCA2003C5FDF /* FomonitorApp.app */;
 			productType = "com.apple.product-type.application";
 		};
+		FA0000062F00000000000001 /* FomonitorAppTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = FA0000092F00000000000001 /* Build configuration list for PBXNativeTarget "FomonitorAppTests" */;
+			buildPhases = (
+				FA0000032F00000000000001 /* Sources */,
+				FA0000042F00000000000001 /* Frameworks */,
+				FA0000052F00000000000001 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				FA0000082F00000000000001 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				FA0000022F00000000000001 /* FomonitorAppTests */,
+			);
+			name = FomonitorAppTests;
+			productName = FomonitorAppTests;
+			productReference = FA0000012F00000000000001 /* FomonitorAppTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -82,6 +128,10 @@
 				TargetAttributes = {
 					EDA926652EC6CCA2003C5FDF = {
 						CreatedOnToolsVersion = 26.1.1;
+					};
+					FA0000062F00000000000001 = {
+						CreatedOnToolsVersion = 26.1.1;
+						TestTargetID = EDA926652EC6CCA2003C5FDF;
 					};
 				};
 			};
@@ -100,12 +150,20 @@
 			projectRoot = "";
 			targets = (
 				EDA926652EC6CCA2003C5FDF /* FomonitorApp */,
+				FA0000062F00000000000001 /* FomonitorAppTests */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
 		EDA926642EC6CCA2003C5FDF /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		FA0000052F00000000000001 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -122,7 +180,22 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		FA0000032F00000000000001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		FA0000082F00000000000001 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = EDA926652EC6CCA2003C5FDF /* FomonitorApp */;
+			targetProxy = FA0000072F00000000000001 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		EDA926742EC6CCAA003C5FDF /* Debug */ = {
@@ -314,6 +387,38 @@
 			};
 			name = Release;
 		};
+		FA0000102F00000000000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = iliarakin.FomonitorAppTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/FomonitorApp.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/FomonitorApp";
+			};
+			name = Debug;
+		};
+		FA0000112F00000000000001 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = iliarakin.FomonitorAppTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/FomonitorApp.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/FomonitorApp";
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -331,6 +436,15 @@
 			buildConfigurations = (
 				EDA926772EC6CCAA003C5FDF /* Debug */,
 				EDA926782EC6CCAA003C5FDF /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		FA0000092F00000000000001 /* Build configuration list for PBXNativeTarget "FomonitorAppTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				FA0000102F00000000000001 /* Debug */,
+				FA0000112F00000000000001 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

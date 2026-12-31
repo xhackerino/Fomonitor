@@ -1,60 +1,47 @@
 # FOMONITOR
 
-An iOS application designed to help investors understand how their emotions influence financial decisions. It combines portfolio tracking with behavioral insights to reduce impulsive actions driven by FOMO (Fear of Missing Out) and similar emotional biases.
+An iOS app that helps investors notice when emotions drive their decisions. I designed and built it as my bachelor's thesis in Industrial Information Technology at LAB University of Applied Sciences (2025, grade 5/5).
 
-## Features
+<p>
+  <img src="docs/images/dashboard.png" width="300" alt="Dashboard with the FOMO Index">
+  <img src="docs/images/emotions.png" width="300" alt="Mood trend for the past week">
+</p>
 
-- **FOMO Index Calculation**: Tracks emotional risk based on check frequency, market volatility, and mood correlation
-- **Portfolio Tracking**: Monitor your holdings with profit/loss calculations and allocation charts
-- **Market Data**: Real-time crypto and stock prices from Finnhub API
-- **Mood Tracking**: Log your emotional state and correlate with market activity
-- **Behavioral Analytics**: Insights into your investment behavior patterns
-- **Net Worth Tracking**: Historical tracking of portfolio value
+## What it does
 
-## Requirements
+- **FOMO Index:** a score from 0 to 100, based on how often you check an asset, its volatility, your mood and its share of the portfolio
+- **Mood log:** entries with notes and a trend chart
+- **Portfolio:** holdings, profit and loss, allocation and net worth over time
+- **Market data:** stock and crypto prices from Finnhub, with CoinGecko and Yahoo Finance as fallbacks
 
-- iOS 16.0+
-- Xcode (latest version)
-- Swift 5.9+
-- Finnhub API key (free tier available)
+## How it is built
 
-## Setup
-
-1. Clone the repository
-2. Open `FomonitorApp.xcodeproj` in Xcode
-3. Replace `YOUR_FINNHUB_API_KEY_HERE` in `FomonitorApp/Services/FinnhubService.swift` with your Finnhub API key
-   - Get a free API key at [finnhub.io](https://finnhub.io)
-4. Build and run the project
-
-## Architecture
-
-- **Pattern**: MVVM (Model-View-ViewModel)
-- **UI Framework**: SwiftUI
-- **Persistence**: CoreData
-- **Concurrency**: Async/Await, Combine
-- **Charts**: Swift Charts
-
-## Project Structure
+Swift, SwiftUI, Swift Charts, Core Data, async/await and MVVM.
 
 ```
 FomonitorApp/
-├── Models/              # Data models and business logic
-├── ViewModels/          # State management
-├── Views/               # SwiftUI views
-├── Services/            # API services and data persistence
-└── CoreData/            # CoreData configuration
+├── Models/       data types and the risk calculations
+├── ViewModels/   screen state
+├── Views/        SwiftUI screens and components
+├── Services/     price APIs, storage and behaviour tracking
+└── CoreData/     persistence setup
+FomonitorAppTests/  unit tests for the mood store
 ```
 
-## API Services
+The formulas and the data model are described in [docs/design.md](docs/design.md). A good place to start reading the code is [EmotionalRiskCalculator.swift](FomonitorApp/Models/EmotionalRiskCalculator.swift).
 
-- **Primary**: Finnhub (stock and crypto prices)
-- **Fallback**: CoinGecko (crypto), Yahoo Finance (stocks)
+## Run it
+
+You need Xcode 26.1 or later. The app targets iOS 26.1.
+
+1. Open `FomonitorApp.xcodeproj`.
+2. Put a free [Finnhub](https://finnhub.io) API key into `FomonitorApp/Services/FinnhubService.swift`.
+3. Choose a simulator and press Run, or press Cmd+U to run the tests.
 
 ## Privacy
 
-All user data (mood entries, behaviors, portfolio) is stored locally on-device using CoreData. No user data is sent to external APIs.
+Moods, behaviour and holdings are stored on the device. The price services only receive the symbols the app asks about.
 
-## License
+## Licence
 
-See LICENSE file for details.
-
+© 2025 Ilia Rakin. The code is published for reading; please ask before reusing it.
